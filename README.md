@@ -32,7 +32,7 @@ make test
 - [x] enemy rotation on movement
 - [x] enemies should move to the closest boundary when flying from the initial point
 - [x] enemy firing
-- [ ] lives counting
+- [x] lives counting
 - [ ] lives count display
 - [ ] enemy blowup rendering
 - [ ] remove hardcoded timings for firing

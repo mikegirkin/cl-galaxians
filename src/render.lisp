@@ -20,7 +20,7 @@
 
 (defun load-bitmap (path)
   (let ((bitmap (al:load-bitmap (asset path))))
-    (unless bitmap
+    (when (null-pointer-p bitmap)
       (error "Error loading ~a" path))
     bitmap))
 
