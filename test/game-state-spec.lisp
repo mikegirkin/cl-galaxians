@@ -204,6 +204,21 @@ FIRE-AT is the relative trajectory time at which the enemy should fire."
                                        (coerce (g::projectiles game-state) 'list))))
     (is (= 1 (length enemy-projectiles)))))
 
+(test attacks-completed-count-increments-once-when-attack-finishes
+  ;; The attack trajectory ends at relative time 4.0
+  (let* ((game-state (make-game-state-with-attacking-enemy 0.1f0))
+         (enemies (g::enemies game-state)))
+    (g::update! game-state 1f0)
+    (g::update! game-state 2f0)
+    (g::update! game-state 3f0)
+    (is (= 0 (g::attacks-completed-count enemies))
+        "Count must not change while the attack is in progress")
+    (g::update! game-state 5f0)
+    (is (= 1 (g::attacks-completed-count enemies)))
+    (g::update! game-state 6f0)
+    (is (= 1 (g::attacks-completed-count enemies))
+        "Count must not change after the attack has finished")))
+
 (test enemy-fires-only-once
   ;; Even after multiple updates, only one enemy projectile should exist
   (let* ((game-state (make-game-state-with-attacking-enemy 0.1f0))

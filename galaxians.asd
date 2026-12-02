@@ -23,6 +23,7 @@
                  (:file "game-state-spec")
                  (:file "tileset-spec")
                  (:file "geometry/package")
+                 (:file "geometry/geometry-spec")
                  (:file "geometry/trajectory-spec"))))
 
   :depends-on (:alexandria

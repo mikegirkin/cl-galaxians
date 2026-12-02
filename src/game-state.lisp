@@ -209,12 +209,11 @@ FIRE-AT is the relative trajectory time at which the enemy should fire."
         :do
            (let+ (((&accessors trajectory started-at) md)
                   (trajectory-end-time (time-end trajectory)))
-                  (if (>= seconds-now
-                      (+ started-at trajectory-end-time))
-                  (progn
-                    (setf (movement-descriptor enemy) nil)
-                    (setf (rotation-angle enemy) 0f0))
-                 (incf (attacks-completed-count (enemies game-state)) ))))
+             (when (>= seconds-now
+                       (+ started-at trajectory-end-time))
+               (setf (movement-descriptor enemy) nil)
+               (setf (rotation-angle enemy) 0f0)
+               (incf (attacks-completed-count (enemies game-state))))))
   ;; Move existing enemies and fire if time has come
   (loop :for enemy :across (-> game-state enemies enemy-ship-states)
         :as md := (movement-descriptor enemy)

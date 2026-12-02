@@ -163,25 +163,12 @@
   (setf (x2 rect) (+ (x2 rect) (dx vector)))
   (setf (y2 rect) (+ (y2 rect) (dy vector))))
 
-(defmethod has-common-area? ((boundary-rect rectangle)
-                             (rect-to-check rectangle))
-  (or
-   (within-rectangle? boundary-rect
-                      (topleft rect-to-check))
-   (within-rectangle? boundary-rect
-                      (topright rect-to-check))
-   (within-rectangle? boundary-rect
-                      (bottomleft rect-to-check))
-   (within-rectangle? boundary-rect
-                      (bottomright rect-to-check))
-   (within-rectangle? rect-to-check
-                      (topleft boundary-rect))
-   (within-rectangle? rect-to-check
-                      (topright boundary-rect))
-   (within-rectangle? rect-to-check
-                      (bottomleft boundary-rect))
-   (within-rectangle? rect-to-check
-                      (bottomright boundary-rect))))
+;; Two axis-aligned rectangles overlap iff their x-intervals overlap
+;; and their y-intervals overlap. Touching edges count as overlap.
+(defmethod has-common-area? ((a rectangle)
+                             (b rectangle))
+  (and (<= (left a) (right b)) (<= (left b) (right a))
+       (<= (bottom a) (top b)) (<= (bottom b) (top a))))
 
 (defmethod within-rectangle? ((boundary-rect rectangle)
                               (point point2d))
