@@ -15,11 +15,13 @@
                  (:file "entities/projectile")
                  (:file "entities/explosion")
                  (:file "game-state")
+                 (:file "tileset")
                  (:file "render")
                  (:file "main")))
    (:module "test"
     :components ((:file "package")
                  (:file "game-state-spec")
+                 (:file "tileset-spec")
                  (:file "geometry/package")
                  (:file "geometry/trajectory-spec"))))
 

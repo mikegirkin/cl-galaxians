@@ -47,6 +47,8 @@ PLayer ship: https://foozlecc.itch.io/void-main-ship
 
 Enemy ships: https://opengameart.org/content/spaceships-32x32
 
+Explosion: https://opengameart.org/content/32x32-explosion
+
 ## Links
 
 [Practical common lisp](https://gigamonkeys.com/book/)

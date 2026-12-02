@@ -5,22 +5,14 @@
 (defparameter +enemy-ship-sentry+ "images/Ship_2.png")
 (defparameter +enemy-ship-guardian+ "images/Ship_3.png")
 
-(defparameter +explosion-sprite-paths+
-  (vector "images/explosion_1.png"
-          "images/explosion_2.png"
-          "images/explosion_3.png"
-          "images/explosion_4.png"
-          "images/explosion_5.png"
-          "images/explosion_6.png"
-          "images/explosion_7.png"
-          "images/explosion_8.png"))
+(defparameter +explosion-tileset+ "images/explosion_tileset.png")
 
 (defun asset (path)
   (namestring (asdf:system-relative-pathname "galaxians" (concatenate 'string "resources/" path))))
 
 (defun load-bitmap (path)
   (let ((bitmap (al:load-bitmap (asset path))))
-    (when (null-pointer-p bitmap)
+    (when (cffi:null-pointer-p bitmap)
       (error "Error loading ~a" path))
     bitmap))
 
@@ -30,7 +22,9 @@
   (setf (sprites-sentry-ship (sprites game-state)) (load-bitmap +enemy-ship-sentry+))
   (setf (sprites-guardian-ship (sprites game-state)) (load-bitmap +enemy-ship-guardian+))
   (setf (sprites-explosion-frames (sprites game-state))
-        (map 'vector #'load-bitmap +explosion-sprite-paths+)))
+        (load-tileset
+         +explosion-tileset+
+         :exclude '(0 1 2 3))))
 
 (defun world-to-gfx-x (x-coord)
   (* x-coord +scale+))
